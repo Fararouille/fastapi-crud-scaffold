@@ -1,0 +1,10 @@
+{
+  "name": "Product",
+  "prefix": "/products",
+  "fields": [
+    { "name": "name", "type": "str" },
+    { "name": "price", "type": "float" },
+    { "name": "in_stock", "type": "bool", "required": false },
+    { "name": "released_at", "type": "datetime", "required": false }
+  ]
+}
