@@ -4,6 +4,7 @@
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI](https://github.com/Fararouille/fastapi-crud-scaffold/actions/workflows/ci.yml/badge.svg)](https://github.com/Fararouille/fastapi-crud-scaffold/actions/workflows/ci.yml)
 
 ## Features
 
@@ -176,9 +177,27 @@ The suite uses only stdlib `unittest` — no pip installs required:
 python -m unittest discover -s tests -v
 ```
 
+It also runs under pytest (which is what CI uses):
+
+```bash
+pip install pytest
+pytest
+```
+
 It covers field parsing, spec loading, generated-file syntax validity
 (`py_compile` on every generated file) and end-to-end CLI runs into temp
 directories.
+
+### Continuous integration
+
+Every push runs the full suite on **Ubuntu and Windows** across **Python 3.9–3.12**, then installs the package and executes `crudgen --help` to prove the console entry point works:
+
+```yaml
+# .github/workflows/ci.yml
+- run: pip install pytest
+- run: python -m pytest
+- run: pip install . && crudgen --help
+```
 
 ## License
 

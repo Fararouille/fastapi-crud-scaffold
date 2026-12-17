@@ -40,3 +40,10 @@ crudgen = "crudgen.cli:main"
 
 [tool.setuptools]
 packages = ["crudgen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Bare `pytest` does not put the project root on sys.path, so `import crudgen`
+# would fail. Declaring it here makes the suite work under any runner.
+pythonpath = ["."]
+addopts = "-q"
